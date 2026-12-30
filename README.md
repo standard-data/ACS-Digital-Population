@@ -54,7 +54,7 @@ The validation reports for each release live in this repository, in the folder f
 | household_id | Unique identifier of the household: the 12-digit block group FIPS code, an underscore, and a number unique within the block group. Unique within a release. | string | 060730001001_17 |
 | bg_geoid | 12-digit FIPS code of the 2020 Census block group where the household resides. The first 2 digits are the state and the first 5 the county. | string | 060730001001 |
 | household_type | One of: `household`; `institutional group quarters` (e.g., correctional facilities, nursing homes); `non-institutional group quarters` (e.g., college dormitories, military barracks, group homes). Each group-quarters resident is a one-person record. | string | household |
-| household_size | The number of people living in the household. | integer | 4 |
+| household_size | The number of people living in the household, 1 to 7 (see [Known characteristics](#known-characteristics)). | integer | 4 |
 | household_income | Total household income in the past 12 months, in dollars of the last year of the ACS release (2024 dollars in release `2024`). PUMS incomes are adjusted with the Census Bureau's `ADJINC` factor. Can be negative for households reporting a loss. `-99999` for group quarters. | integer | 61743 |
 | household_vehicles | Number of vehicles available to the household, as PUMS `VEH`: `0` through `5`, and `6` = 6 or more. `-999` for group quarters. | integer | 2 |
 | household_children | Presence of one or more people under 18 in the household. | boolean | true |
@@ -164,6 +164,7 @@ Each release is validated against its control totals. The reports are Markdown f
 ## Known characteristics
 
 * **Age heaping.** Because the ACS is self-reported, ages cluster on round numbers such as 30 and 60. The digital population inherits this from its PUMS records.
+* **Household size is capped at 7.** The digital population draws only PUMS households of 1 to 7 people, so no household has 8 or more, and the "4 or more people" household-size control is met with households of 4 to 7. Nationally, households of 8 or more are 0.63% of all households and hold 2.3% of the people living in households (2020–2024 PUMS, weighted). In block groups where very large households are common, the household count still matches its control total but the population can fall short of it.
 * **Block-group margins of error.** ACS block group estimates carry sampling error. The digital population matches the published estimates, not the true (unknown) counts.
 * **Release-specific findings.** How closely each variable matches its control totals, and where it differs most, is reported in each release's `VALIDATION.md`.
 
