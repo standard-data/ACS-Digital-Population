@@ -16,7 +16,7 @@ Jump to:
 
 # Data Dimensions
 
-* **Frequency.** One release for each American Community Survey (ACS) 5-year release.
+* **Availability.** One release, fitted to the most recent American Community Survey (ACS) 5-year estimates: 2020–2024.
 * **Geographic coverage.** Residents of the 50 states and the District of Columbia, including people living in group quarters such as college dormitories, nursing homes and correctional facilities.
 * **Zone system.** Residential locations are reported as 2020 U.S. Census block groups. Every release uses 2020 block groups. Connecticut's ACS data, published on planning regions from 2022 onward, is mapped back to 2020 block groups and counties.
 * **Time period.** Each release is fitted to one ACS 5-year release and represents that five-year period. Release `2024` matches the ACS 5-Year 2020–2024 estimates. It is not projected forward to a later year.
