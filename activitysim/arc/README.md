@@ -18,7 +18,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
    ```
    python -m venv venv
    source venv/bin/activate
-   pip install activitysim
+   pip install activitysim==1.6.0
    ```
 
 2. **Create the Fulton County example.** This downloads the example's configuration, zones, skims and population into `prototype_arc_fulton/`.
@@ -29,7 +29,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
 
 3. **Download the Georgia file**, [`2024_13_georgia.zip`](https://github.com/standard-data/ACS-Digital-Population/releases/download/2024/2024_13_georgia.zip), from this repository's [Releases](https://github.com/standard-data/ACS-Digital-Population/releases) page. Leave it zipped.
 
-4. **Convert it.** With this folder's `to_arc.py` and `block_group_to_taz.csv` side by side:
+4. **Convert it.** From the folder that holds `prototype_arc_fulton/` and the zip, with this folder's `to_arc.py` and `block_group_to_taz.csv` copied alongside:
 
    ```
    python to_arc.py --zip 2024_13_georgia.zip \
@@ -37,7 +37,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
        --out prototype_arc_fulton/data_acsdp
    ```
 
-   It reads the 21 counties of the ARC region, keeps the households in the example's 1,296 zones, and writes `households.csv` and `persons.csv` to `prototype_arc_fulton/data_acsdp/`. It prints `wrote 462,532 households and 1,024,964 persons in 1,148 zones`. It takes about 30 seconds.
+   It reads the 21 counties of the ARC region, keeps the households in the example's 1,296 zones, and writes `households.csv` and `persons.csv` to `prototype_arc_fulton/data_acsdp/`. It prints `wrote 462,532 households and 1,024,964 persons in 1,148 zones to prototype_arc_fulton/data_acsdp`. It takes about 30 seconds.
 
 5. **Run the model.**
 
@@ -52,11 +52,11 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
 
 ### Other ARC examples
 
-The same steps work for the 36-zone `prototype_arc` and the whole-region `prototype_arc_full`: create that example instead. For `prototype_arc`, point `--land-use` at its `data/land_use.csv`; the converter prints `wrote 23,053 households and 63,923 persons in 33 zones`. For `prototype_arc_full`, leave out `--land-use`; the converter writes every household in the region, `2,307,315 households and 6,090,800 persons in 5,582 zones`. We have run the model only on the Fulton County example.
+The same steps work for the 36-zone `prototype_arc` and the whole-region `prototype_arc_full`: create that example instead. For `prototype_arc`, point `--land-use` at its `data/land_use.csv`; the converter prints a line starting `wrote 23,053 households and 63,923 persons in 33 zones`. For `prototype_arc_full`, leave out `--land-use`; the converter writes every household in the region, `2,307,315 households and 6,090,800 persons in 5,582 zones`. We have run the model only on the Fulton County example.
 
 ## Expected results
 
-Each run of the steps above took about 40 minutes on a laptop, with the two runs going at the same time: ActivitySim runs on one processor core with these settings. Your numbers should match these closely; a different `--seed` moves them slightly.
+Each run of the steps above took about 40 minutes on a laptop, with the two runs going at the same time: ActivitySim runs on one processor core with these settings. Following these steps reproduces these numbers exactly. A different `--seed` for `to_arc.py` draws different zones and changes them slightly. Both runs log `ERROR: parent_tour_num.dtype: int8`; it is ActivitySim's own message, appears with the example's population too, and does not stop the run.
 
 | Result, 100,000 sampled households | Example's population | ACS Digital Population |
 | :--- | ---: | ---: |
@@ -64,11 +64,11 @@ Each run of the steps above took about 40 minutes on a laptop, with the two runs
 | Persons per household | 2.27 | 2.22 |
 | Workers per household | 1.22 | 1.23 |
 | Vehicles per household (modeled) | 1.46 | 1.52 |
-| Median household income, 2010 dollars | $54,966 | $66,358 |
+| Median household income, as the model computes it (`hincp` / 1.03154279) | $54,966 | $66,358 |
 | Tours per person | 1.20 | 1.21 |
 | Trips per person | 3.41 | 3.47 |
 
-The ARC model chooses each household's vehicles itself (`auto_ownership_simulate`), so vehicles are a model result here, not an input. It compares incomes in 2010 dollars: it divides `hincp` by 1.03154279, the CPI-U ratio of 2011 to 2010.
+The ARC model chooses each household's vehicles itself (`auto_ownership_simulate`), so vehicles are a model result here, not an input. It compares incomes in 2010 dollars: it divides `hincp` by 1.03154279, a 2011-to-2010 dollar factor. The example's own `hincp` is unadjusted survey-year income (see below), so its median in this table is not exactly in 2010 dollars.
 
 | Tour mode, % of tours | Example's population | ACS Digital Population |
 | :--- | ---: | ---: |
@@ -89,7 +89,7 @@ The ARC examples have one zone system. Their households and persons name the zon
 
 | Example column | From |
 | :--- | :--- |
-| `household_id` | A number from 1, in `household_id` order |
+| `household_id` | A number in `household_id` order, counted across the 21-county region, so the Fulton County file does not start at 1 |
 | `maz` | The drawn zone |
 | `np` | Number of persons |
 | `nwrkrs_esr` | Persons with `pums_esr` 1, 2, 4 or 5 (employed) |
@@ -98,7 +98,7 @@ The ARC examples have one zone system. Their households and persons name the zon
 
 Group-quarters residents are left out: the example's own population has none (its `type` column is 1, housing unit, for every household). Pass `--group-quarters` to write them as one-person households with `hht` 4 (man living alone) or 6 (woman living alone) and `hincp` 0. We have not run the model with them.
 
-**Persons.** `person_id` numbers persons from 1, by household and `person_number`. `sporder` is `person_number`, `agep` is `age`, and `sex` is 1 for `m` and 2 for `f`. `esr` is `pums_esr` and `wkhp` is `pums_wkhp`. As in the example, an empty value is written as -9.
+**Persons.** `person_id` numbers persons by household and `person_number`, counted like `household_id`. `sporder` is `person_number`, `agep` is `age`, and `sex` is 1 for `m` and 2 for `f`. `esr` is `pums_esr` and `wkhp` is `pums_wkhp`. As in the example, an empty value is written as -9.
 
 The example reads the PUMS codes of 2007–2011. Two of them have changed since, so they are converted:
 
@@ -162,7 +162,7 @@ A household drawn into a Fulton County zone can come from a block group just ove
 
 The example's synthetic population is built from 2007–2011 PUMS records. The ACS Digital Population represents 2020–2024, so some differences are real change, not errors:
 
-* **Income is higher.** 48.0% of the households in the example's zones earn $100,000 or more in 2024 dollars ($71,708 in 2011 dollars). That matches the ACS 2020–2024 income estimates for Fulton County (47.9%; see [the county's validation report](../../2024/13_georgia/13121_fulton.md)). The example's population has 40.0% above that line. Its `hincp` is also the income as reported in the survey year, 2007 to 2011, without the Census Bureau's inflation adjustment.
-* **Fewer transit tours.** With higher incomes the model gives more households a car: 10.4% have none, against 11.8% with the example's population. Households without a car make 45–49% of their tours by transit; other households make 3–4%. The ACS Digital Population's own vehicle counts, matched to the ACS, have 9.5% of Fulton County households without a car.
+* **Income is higher.** 48.0% of the households in the example's zones earn $100,000 or more in 2024 dollars ($71,708 in 2011 dollars). That matches the ACS 2020–2024 income estimates for Fulton County (47.9%; see [the county's validation report](../../2024/13_georgia/13121_fulton.md)). The example's population has 40.0% above that line (42.2% after the Census Bureau's adjustment to 2011 dollars, using the example's own `adjinc`). Its `hincp` is also the income as reported in the survey year, 2007 to 2011, without the Census Bureau's inflation adjustment.
+* **Fewer transit tours.** With higher incomes the model gives more households a car: 10.4% have none, against 11.8% with the example's population. Households without a car make 45–49% of their tours by transit; other households make 3–4%. The ACS 2020–2024 estimates have 10.0% of Fulton County households without a car (9.5% in the ACS Digital Population's own vehicle counts, which this model does not read).
 * **More households.** 462,532 households in the example's zones, against the example's 415,345.
 * **No household has more than 7 people.** In the example's population, 1.1% of households have 8 or more. See [Known characteristics](../../README.md#known-characteristics).
