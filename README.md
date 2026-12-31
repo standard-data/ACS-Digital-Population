@@ -85,7 +85,7 @@ The validation reports for each release live in this repository, in the folder f
 | household_id | The person's household. Joins to the households file. | string | 060730001001_17 |
 | person_number | PUMS `SPORDER`: person number within the household. `1` is the householder. | integer | 2 |
 | age | Age in years, as PUMS `AGEP` (top-coded by the Census Bureau). | integer | 26 |
-| gender | [Sex following the US Census Bureau's classification](https://www.census.gov/acs/www/about/why-we-ask-each-question/sex/): `m` = male, `f` = female. | string | f |
+| gender | Sex as recorded in the ACS (PUMS `SEX`): `m` = male, `f` = female. | string | f |
 | race | [Race following US Census Bureau classifications](https://www.census.gov/acs/www/about/why-we-ask-each-question/race/): `white`, `black`, `native` (American Indian and Alaska Native), `asian`, `islander` (Native Hawaiian and Other Pacific Islander), `other`, `multiple`. | string | multiple |
 | hispanic | [Hispanic origin following US Census Bureau classification](https://www.census.gov/acs/www/about/why-we-ask-each-question/ethnicity/). People who identify as Hispanic, Latino, or Spanish may be any race. | boolean | false |
 | worker | At work in the ACS reference week, civilian or armed forces (PUMS `ESR` 1 or 4). | boolean | true |
