@@ -8,7 +8,7 @@ example reads (MTC Travel Model One names, renamed by the example's settings):
     persons.csv     PERID, household_id, age, PNUM, sex, pemploy, pstudent, ptype
 
 Each household is placed in a TAZ drawn from its block group's crosswalk shares
-(bg_taz1454.csv), with a draw seeded by its household_id, so the same inputs
+(block_group_to_taz.csv), with a draw seeded by its household_id, so the same inputs
 always give the same TAZs. Income moves from release dollars to 2000 dollars.
 Group-quarters residents become one-person households with HHT 0, income 0 and
 0 vehicles. pemploy, pstudent and ptype follow the rules in README.md.
@@ -88,16 +88,16 @@ def draw_taz(households: pd.DataFrame, xwalk: pd.DataFrame, seed: int) -> pd.Ser
     u = pd.util.hash_pandas_object(
         households["household_id"], index=False, hash_key=key
     ).to_numpy() / float(2**64)
-    xw = xwalk.sort_values(["bg_geoid", "zone"]).copy()
+    xw = xwalk.sort_values(["bg_geoid", "TAZ"]).copy()
     xw["hi"] = xw.groupby("bg_geoid")["share"].cumsum()
     xw["lo"] = xw["hi"] - xw["share"]
     xw.loc[~xw["bg_geoid"].duplicated(keep="last"), "hi"] = 2.0
     pairs = pd.DataFrame(
         {"row": np.arange(len(households)), "bg_geoid": households["bg_geoid"], "u": u}
-    ).merge(xw[["bg_geoid", "zone", "lo", "hi"]], on="bg_geoid")
+    ).merge(xw[["bg_geoid", "TAZ", "lo", "hi"]], on="bg_geoid")
     pairs = pairs[(pairs["u"] >= pairs["lo"]) & (pairs["u"] < pairs["hi"])]
     taz = pd.Series(pd.NA, index=households.index, dtype="Int64")
-    taz.iloc[pairs["row"].to_numpy()] = pairs["zone"].to_numpy()
+    taz.iloc[pairs["row"].to_numpy()] = pairs["TAZ"].to_numpy()
     missing = taz.isna()
     if missing.any():
         raise SystemExit(
@@ -157,8 +157,8 @@ def main():
     )
     parser.add_argument(
         "--crosswalk",
-        default=os.path.join(HERE, "bg_taz1454.csv"),
-        help="block group -> TAZ shares (default: bg_taz1454.csv next to this script)",
+        default=os.path.join(HERE, "block_group_to_taz.csv"),
+        help="block group -> TAZ shares (default: block_group_to_taz.csv next to this script)",
     )
     parser.add_argument(
         "--land-use", help="keep only households in the zones of this land_use.csv"

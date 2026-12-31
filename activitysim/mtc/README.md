@@ -7,7 +7,7 @@ The example is built on the Metropolitan Transportation Commission's (MTC) Trave
 | File | What it is |
 | :--- | :--- |
 | `to_mtc.py` | Converts the release's California files to the example's `households.csv` and `persons.csv`. |
-| `bg_taz1454.csv` | Share of each Bay Area block group's 2020 population in each [MTC zone](https://services3.arcgis.com/i2dkYWmb4wHvYPda/ArcGIS/rest/services/transportation_analysis_zones_1454/FeatureServer/0). Each 2020 Census block goes to the zone that contains its internal point. |
+| `block_group_to_taz.csv` | Share of each Bay Area block group's 2020 population in each [MTC zone](https://services3.arcgis.com/i2dkYWmb4wHvYPda/ArcGIS/rest/services/transportation_analysis_zones_1454/FeatureServer/0). Each 2020 Census block goes to the zone that contains its internal point. |
 
 Tested with ActivitySim 1.6.0 and Python 3.11.
 
@@ -29,7 +29,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
 
 3. **Download the California file**, `2024_06_california.zip`, from this repository's [Releases](https://github.com/standard-data/ACS-Digital-Population/releases) page. Leave it zipped.
 
-4. **Convert it.** With this folder's `to_mtc.py` and `bg_taz1454.csv` side by side:
+4. **Convert it.** With this folder's `to_mtc.py` and `block_group_to_taz.csv` side by side:
 
    ```
    python to_mtc.py --zip 2024_06_california.zip \
@@ -79,7 +79,7 @@ Each run of the steps above took about 13 minutes on a laptop: ActivitySim runs 
 
 ## How the conversion works
 
-**Zones.** Each household is placed in one MTC zone. Its block group's shares in `bg_taz1454.csv` are the chances of each zone, and a random draw keyed on the `household_id` picks one. The same inputs always give the same zones; `--seed` changes the draw.
+**Zones.** Each household is placed in one MTC zone. Its block group's shares in `block_group_to_taz.csv` are the chances of each zone, and a random draw keyed on the `household_id` picks one. The same inputs always give the same zones; `--seed` changes the draw.
 
 **Households.**
 
