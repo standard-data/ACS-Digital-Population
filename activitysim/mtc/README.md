@@ -21,7 +21,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
    ```
    python -m venv venv
    source venv/bin/activate
-   pip install activitysim
+   pip install activitysim==1.6.0
    ```
 
 2. **Create the San Francisco example.** This downloads the example's configuration, zones and skims into `prototype_mtc_sf/`.
@@ -32,7 +32,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
 
 3. **Download the California file**, `2024_06_california.zip`, from this repository's [Releases](https://github.com/standard-data/ACS-Digital-Population/releases) page. Leave it zipped.
 
-4. **Convert it.** With this folder's `to_mtc.py` and `block_group_to_taz.csv` side by side:
+4. **Convert it.** From the folder that holds `prototype_mtc_sf/` and the zip, with this folder's `to_mtc.py` and `block_group_to_taz.csv` copied alongside:
 
    ```
    python to_mtc.py --zip 2024_06_california.zip \
@@ -59,15 +59,15 @@ The same steps work for the 25-zone `prototype_mtc` and the whole-region `protot
 
 ## Expected results
 
-Each run of the steps above took about 13 minutes on a laptop: ActivitySim runs on one processor core with these settings. Your numbers should match these closely; a different `--seed` moves them slightly.
+Each run of the steps above took about 13 minutes on a laptop: ActivitySim runs on one processor core with these settings. Following these steps reproduces these numbers exactly. A different `--seed` for `to_mtc.py` draws different zones and changes them slightly. Both runs log `ERROR: parent_tour_num.dtype: int8`; it is ActivitySim's own message, appears with the example's population too, and does not stop the run.
 
 | Result, 100,000 sampled households | Example's population | ACS Digital Population |
 | :--- | ---: | ---: |
 | Persons | 222,567 | 212,235 |
 | Persons per household | 2.23 | 2.12 |
-| Workers per household | 1.29 | 1.22 |
+| Workers per household | 1.28 | 1.22 |
 | Vehicles per household | 1.03 | 1.07 |
-| Median household income, 2000 dollars | $45,000 | $69,133 |
+| Median household income, 2000 dollars, group quarters counted at $0 | $45,000 | $69,133 |
 | Tours per person | 1.28 | 1.33 |
 | Trips per person | 3.15 | 3.28 |
 
@@ -86,9 +86,9 @@ Each run of the steps above took about 13 minutes on a laptop: ActivitySim runs 
 
 **Households.**
 
-| Example column | From |
+| Column (Travel Model One name; the example's `settings.yaml` renames it) | From |
 | :--- | :--- |
-| `HHID` | A number from 1, in `household_id` order |
+| `HHID` | A number in `household_id` order, counted across all nine counties, so it does not start at 1 after `--land-use` keeps only some zones |
 | `TAZ` | The drawn zone |
 | `income` | `household_income` in 2000 dollars: times 172.2 / 313.689, the U.S. CPI-U annual averages for 2000 and 2024. Pass `--income-factor` for another release year. |
 | `PERSONS` | Number of persons |
@@ -100,7 +100,7 @@ Each run of the steps above took about 13 minutes on a laptop: ActivitySim runs 
 
 Group-quarters residents become one-person households with `HHT` 0, `income` 0 and `VEHICL` 0.
 
-**Persons.** `PERID` numbers persons from 1, by household and `person_number`. `PNUM` is `person_number`, and `sex` is 1 for `m` and 2 for `f`. The example's employment, student and person-type codes come from `age` and the PUMS codes:
+**Persons.** `PERID` numbers persons by household and `person_number`, counted like `HHID`. `PNUM` is `person_number`, and `sex` is 1 for `m` and 2 for `f`. The example's employment, student and person-type codes come from `age` and the PUMS codes:
 
 Each code takes the value of the first rule that matches.
 
@@ -110,7 +110,7 @@ Each code takes the value of the first rule that matches.
 | :--- | :--- |
 | `age` under 16 | 4, under 16 |
 | `pums_esr` 3 (unemployed) or 6 (not in labor force) | 3, not employed |
-| `pums_wkhp` empty or 0, or `pums_wkhp` 35+ hours a week and `pums_wkwn` 31+ weeks | 1, full-time |
+| `pums_wkhp` 35+ hours a week and `pums_wkwn` 31+ weeks | 1, full-time |
 | everyone else | 2, part-time |
 
 `pstudent`, student status:
@@ -132,7 +132,6 @@ Each code takes the value of the first rule that matches.
 | `pemploy` 1 | 1, full-time worker |
 | `pstudent` 3 and `pemploy` 2 | 2, part-time worker |
 | `pstudent` 3 and `age` 65+ | 5, retired |
-| `pstudent` 3 and `age` under 6 | 8, preschool |
 | everyone else | 4, non-worker |
 
 `pums_*` codes are defined in the [PUMS data dictionary](https://www.census.gov/programs-surveys/acs/microdata/documentation.html). To use different rules, edit `code_persons` in `to_mtc.py`.

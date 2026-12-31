@@ -116,7 +116,7 @@ def code_persons(persons: pd.DataFrame) -> pd.DataFrame:
     schg = pd.to_numeric(persons["pums_schg"], errors="coerce")
 
     pemploy = np.select(
-        [age < 16, esr.isin(["3", "6"]), (wkhp == 0) | ((wkhp >= 35) & (wkwn >= 31))],
+        [age < 16, esr.isin(["3", "6"]), (wkhp >= 35) & (wkwn >= 31)],
         [4, 3, 1],
         2,
     )
@@ -142,9 +142,8 @@ def code_persons(persons: pd.DataFrame) -> pd.DataFrame:
             worker,
             (pstudent == 3) & (pemploy == 2),
             (pstudent == 3) & (age >= 65),
-            (pstudent == 3) & (age < 6),
         ],
-        [8, 6, 7, 3, 1, 2, 5, 8],
+        [8, 6, 7, 3, 1, 2, 5],
         4,
     )
     return persons.assign(pemploy=pemploy, pstudent=pstudent, ptype=ptype)
