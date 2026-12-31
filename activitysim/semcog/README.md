@@ -1,3 +1,6 @@
+<!-- motionworks-logo -->
+<a href="https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/motionworks-logo-white.png"><img src="../../assets/motionworks-logo.svg" alt="Motionworks" height="32" align="right"></picture></a>
+
 # ActivitySim SEMCOG example on the ACS Digital Population
 
 This folder runs ActivitySim's Southeast Michigan example model, `production_semcog`, with the ACS Digital Population in place of the example's own synthetic population. The example's zones, travel times (skims) and land use stay as they are. Only the households and persons change.
@@ -158,3 +161,8 @@ The example's synthetic population comes with SEMCOG's model. Its households are
 * **No household has more than 7 people.** The example has 59 households of 8 or more, with 534 people. See [Known characteristics](../../README.md#known-characteristics).
 
 For the whole region the two populations are close: 1,947,557 households against 1,889,267, 2.42 persons per household against 2.48, and a median household income of $63,212 against $68,070 (2019 dollars). The release has 32,575 non-institutional group-quarters residents in the region against the example's 48,941.
+
+<!-- motionworks-footer -->
+---
+
+The ACS Digital Population is published by [Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). It is built with the methods behind [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population); read more in [Population Intelligence](https://www.mworks.com/docs/motionworks-methods/methods-population-intelligence/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). Questions or feedback: [contact us](https://www.mworks.com/company/contact/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).

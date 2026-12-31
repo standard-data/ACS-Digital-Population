@@ -1,3 +1,6 @@
+<!-- motionworks-logo -->
+<a href="https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/motionworks-logo-white.png"><img src="../../assets/motionworks-logo.svg" alt="Motionworks" height="32" align="right"></picture></a>
+
 # ActivitySim PSRC example on the ACS Digital Population
 
 This folder runs ActivitySim's Puget Sound example model, `placeholder_psrc`, with the ACS Digital Population in place of the example's own synthetic population. The example's zones, travel times (skims) and land use stay as they are. Only the households and persons change.
@@ -157,3 +160,8 @@ The example's synthetic population appears to represent PSRC's 2018 base year: i
 * **A different age and work mix.** 17.1% of our persons are under 18 and 12.4% are 65 or older, against 12.8% and 8.7% in the example. We have fewer non-workers age 16–64 (8.3% of persons against 14.2%) and fewer part-time workers (9.6% against 14.8%). Age and sex are matched to ACS block-group totals; see the release's validation reports.
 * **Fewer vehicles in the input.** Our households have 1.45 vehicles each in `VEHICL` (1.33 counting group-quarters residents as 0), against 2.00 in the example. The model replaces `VEHICL` with its own auto ownership choice, so this input does not reach the results above.
 * **No household has more than 7 people.** See [Known characteristics](../../README.md#known-characteristics). In these zones the example has no household above 6 people either, so the cap makes no difference here. The Seattle example has households of up to 25.
+
+<!-- motionworks-footer -->
+---
+
+The ACS Digital Population is published by [Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). It is built with the methods behind [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population); read more in [Population Intelligence](https://www.mworks.com/docs/motionworks-methods/methods-population-intelligence/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). Questions or feedback: [contact us](https://www.mworks.com/company/contact/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).

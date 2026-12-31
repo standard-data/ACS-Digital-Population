@@ -1,3 +1,6 @@
+<!-- motionworks-logo -->
+<a href="https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/motionworks-logo-white.png"><img src="../../assets/motionworks-logo.svg" alt="Motionworks" height="32" align="right"></picture></a>
+
 # ActivitySim ARC example on the ACS Digital Population
 
 This folder runs ActivitySim's Fulton County example model, `prototype_arc_fulton`, with the ACS Digital Population in place of the example's own synthetic population. The example's zones, travel times (skims) and land use stay as they are. Only the households and persons change.
@@ -166,3 +169,8 @@ The example's synthetic population is built from 2007–2011 PUMS records. The A
 * **Fewer transit tours.** With higher incomes the model gives more households a car: 10.4% have none, against 11.8% with the example's population. Households without a car make 45–49% of their tours by transit; other households make 3–4%. The ACS 2020–2024 estimates have 10.0% of Fulton County households without a car (9.5% in the ACS Digital Population's own vehicle counts, which this model does not read).
 * **More households.** 462,532 households in the example's zones, against the example's 415,345.
 * **No household has more than 7 people.** In the example's population, 1.1% of households have 8 or more. See [Known characteristics](../../README.md#known-characteristics).
+
+<!-- motionworks-footer -->
+---
+
+The ACS Digital Population is published by [Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). It is built with the methods behind [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population); read more in [Population Intelligence](https://www.mworks.com/docs/motionworks-methods/methods-population-intelligence/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). Questions or feedback: [contact us](https://www.mworks.com/company/contact/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).

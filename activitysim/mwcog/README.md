@@ -1,3 +1,6 @@
+<!-- motionworks-logo -->
+<a href="https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/motionworks-logo-white.png"><img src="../../assets/motionworks-logo.svg" alt="Motionworks" height="32" align="right"></picture></a>
+
 # ActivitySim MWCOG example on the ACS Digital Population
 
 This folder runs ActivitySim's Washington, DC example model, `prototype_mwcog`, with the ACS Digital Population in place of the example's own synthetic population. The example's zones, travel times (skims) and land use stay as they are. Only the households and persons change.
@@ -154,3 +157,8 @@ The example's synthetic population comes with the Gen3 model and represents 2018
 * **No income for group-quarters residents.** The release has no income for group-quarters residents, so their `hhincadj` is 0. In the example's population they carry their own income, mostly small. The model puts all of ours, and 99% of the example's, in its lowest income group ($50,000 or less).
 
 What we did not test: the full-region `prototype_mwcog_full`, the multiprocess `configs_mp` setup, and other `--seed` values.
+
+<!-- motionworks-footer -->
+---
+
+The ACS Digital Population is published by [Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). It is built with the methods behind [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population); read more in [Population Intelligence](https://www.mworks.com/docs/motionworks-methods/methods-population-intelligence/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). Questions or feedback: [contact us](https://www.mworks.com/company/contact/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).

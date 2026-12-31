@@ -1,3 +1,6 @@
+<!-- motionworks-logo -->
+<a href="https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/motionworks-logo-white.png"><img src="../../assets/motionworks-logo.svg" alt="Motionworks" height="32" align="right"></picture></a>
+
 # ActivitySim SANDAG example on the ACS Digital Population
 
 This folder runs ActivitySim's [`sandag-abm3-example`](https://github.com/ActivitySim/sandag-abm3-example) with the ACS Digital Population in place of the example's own synthetic population. The example's zones, travel times (skims) and land use stay as they are. Only the households and persons change.
@@ -173,3 +176,8 @@ The example's synthetic population comes with SANDAG's ABM3, for its 2022 base y
 * **Income is the same.** The median non-group-quarters household earns $91,507 in 2022 dollars against the example's $91,545, and the share above $150,000 is 29.6% against 29.3%.
 
 What we did not test: the multiprocess settings, the full-region data, other seeds, and runs with sharrow turned on. The model also reads industry and occupation; we took them from PUMS records and compared their distributions with the example's, but not with an outside source.
+
+<!-- motionworks-footer -->
+---
+
+The ACS Digital Population is published by [Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). It is built with the methods behind [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population); read more in [Population Intelligence](https://www.mworks.com/docs/motionworks-methods/methods-population-intelligence/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). Questions or feedback: [contact us](https://www.mworks.com/company/contact/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).
