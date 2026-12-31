@@ -7,7 +7,15 @@ The [Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&
 
 Every household and every person is represented individually, placed in a 2020 Census block group. The data is free to use under the [Open Database License](#license), and it is shaped to drop into activity-based travel models such as [ActivitySim](https://activitysim.github.io/).
 
-It uses the same methods as [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population), part of Motionworks' [Popcast](https://www.mworks.com/measurement/popcast/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population) family, with public Census Bureau data as its only input.
+> [!NOTE]
+> **This is Motionworks' open-source Digital Population.** Motionworks also publishes [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population), a paid version released every year. It uses the same methods, with control totals from Claritas Pop-Facts in place of the ACS, and adds:
+>
+> * **Calendar-year estimates.** Each release represents one year, with releases from 2021 onward, rather than a five-year ACS period.
+> * **Consumer segments.** Every household carries its Claritas PRIZM segment, and every person their Motionworks consumer segments, which join to [Popcast™ at Home](https://www.mworks.com/docs/popcast-at-home/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).
+> * **ZIP codes.** Each person's ZIP Code Tabulation Area, alongside the block group.
+> * **Delivery** through Snowflake or cloud storage.
+>
+> [Contact us](https://www.mworks.com/company/contact/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population) to learn more.
 
 Jump to:
 
