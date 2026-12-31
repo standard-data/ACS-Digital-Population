@@ -1,7 +1,7 @@
 # Settings for the ACS Digital Population: the example's settings.yaml without the
 # input_checker step. Its land-use checks require each MAZ's household and
-# population totals to equal the example's own population, which any other
-# population fails. Every other setting comes from configs/settings.yaml.
+# population totals to equal the example's own population, which a population
+# with other MAZ totals fails. Every other setting comes from configs/settings.yaml.
 inherit_settings: True
 
 models:
