@@ -43,7 +43,7 @@ Tested with ActivitySim 1.6.0, NumPy 2.4 and Python 3.11.
 
    It reads San Diego County, keeps the households in the example's MGRAs, and writes `households.csv` and `persons.csv` to `sandag-abm3-example/data_acsdp/`. It takes about 25 seconds and prints `wrote 55,104 households and 84,472 persons in 679 zones`.
 
-6. **Run the model.** Copy this folder's `np_nan_fix/` into `sandag-abm3-example/` first. ActivitySim 1.6.0 needs NumPy 2, but its school escorting model still uses `numpy.NaN`, which NumPy 2 removed; without the fix the run stops in `school_escorting` with `AttributeError: np.NaN was removed in the NumPy 2.0 release`. This happens with the example's own population too.
+6. **Run the model.** Copy this folder's `np_nan_fix/` into `sandag-abm3-example/` first. ActivitySim 1.6.0 needs NumPy 2, but its school escorting model still uses `numpy.NaN`, which NumPy 2 removed; without the fix the run stops in `school_escorting` with `AttributeError: np.NaN was removed in the NumPy 2.0 release`. This happens with the example's own population too. The fix is proposed upstream in [ActivitySim PR #1158](https://github.com/ActivitySim/activitysim/pull/1158).
 
    ```
    cd sandag-abm3-example
