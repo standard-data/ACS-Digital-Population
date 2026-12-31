@@ -1,8 +1,13 @@
+<!-- motionworks-logo -->
+<a href="https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/motionworks-logo-white.png"><img src="assets/motionworks-logo.svg" alt="Motionworks" height="44"></picture></a>
+
 # ACS Digital Population
 
-The Motionworks ACS Digital Population is a virtual representation of the population of the United States, built only from public U.S. Census Bureau data. A virtual person exists who is statistically representative of you and anyone else in the real population. You will not find an exact virtual copy of yourself within it, and because of this, it has the benefit of protecting individuals' privacy.
+The [Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population) ACS Digital Population is a virtual representation of the population of the United States, built only from public U.S. Census Bureau data. A virtual person exists who is statistically representative of you and anyone else in the real population. You will not find an exact virtual copy of yourself within it, and because of this, it has the benefit of protecting individuals' privacy.
 
 Every household and every person is represented individually, placed in a 2020 Census block group. The data is free to use under the [Open Database License](#license), and it is shaped to drop into activity-based travel models such as [ActivitySim](https://activitysim.github.io/).
+
+It uses the same methods as [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population), part of Motionworks' [Popcast](https://www.mworks.com/measurement/popcast/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population) family, with public Census Bureau data as its only input.
 
 Jump to:
 
@@ -13,6 +18,7 @@ Jump to:
 * [Methodology](#methodology)
 * [Validation](#validation)
 * [License and attribution](#license)
+* [About Motionworks](#about-motionworks)
 
 # Data Dimensions
 
@@ -127,6 +133,8 @@ To develop this digital population, Motionworks identifies the most important de
 
 Motionworks then draws on anonymized household and person records from the Census Bureau's Public Use Microdata Sample. These records include both the controlled variables and many other demographic variables (uncontrolled variables), so they carry the real-world correlations between all of them. Using an entropy maximization algorithm, Motionworks selects and weights these records until each block group's digital households and persons match its control totals as closely as possible. Here is a primer on [informational entropy](https://marketing.mworks.com/media/motionworks_methods/methods-people/rel_static/entropy.pdf) for those that are curious and want to dig in deeper.
 
+Motionworks describes these methods in full in [Population Intelligence](https://www.mworks.com/docs/motionworks-methods/methods-population-intelligence/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).
+
 ## Controlled variables
 
 | Variable | Census source | Level |
@@ -165,6 +173,8 @@ Each release is validated against its control totals. The reports are Markdown f
 
 **Neighborhood level.** Each controlled variable is compared with its control total in every block group. Block groups are binned into groups of similar size, and for each group a boxplot shows the distribution of the difference between the digital total and the control total. One on this scale is a difference of one person (or household). For example, block group A has a control total of 100 people and the digital population has 99 people. The ends of the horizontal lines out from the box show the 5th and 95th percentiles.
 
+Motionworks also publishes annual [validation reports for Popcast™ Digital Pop](https://www.mworks.com/docs/popcast/validation/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).
+
 ## Known characteristics
 
 * **Age heaping.** Because the ACS is self-reported, ages cluster on round numbers such as 30 and 60. The digital population inherits this from its PUMS records.
@@ -189,3 +199,7 @@ Please credit the data like this:
 > Contains Motionworks ACS Digital Population data, available under the Open Database License (ODbL) 1.0. https://github.com/standard-data/ACS-Digital-Population
 
 The Digital Population is built from U.S. Census Bureau data. It is not a Census Bureau product, and the Census Bureau does not endorse it.
+
+# About Motionworks
+
+[Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population) provides campaign measurement and population intelligence. [Popcast](https://www.mworks.com/measurement/popcast/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population) measures where population cohorts spend their time, hour by hour, and [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population) is part of that family. Questions or feedback about this data: [contact us](https://www.mworks.com/company/contact/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).

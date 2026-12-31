@@ -1,3 +1,6 @@
+<!-- motionworks-logo -->
+<a href="https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/motionworks-logo-white.png"><img src="../assets/motionworks-logo.svg" alt="Motionworks" height="32" align="right"></picture></a>
+
 # Release 2024 validation
 
 <picture>
@@ -233,3 +236,8 @@ The share of block-group counts within tolerance ranges from 85.3% in Louisiana 
 | West Virginia | 1,638 / 1,638 | 728,655 / 728,655 | 1,778,373 / 1,766,461 | [54_west_virginia/VALIDATION.md](54_west_virginia/VALIDATION.md) |
 | Wisconsin | 4,671 / 4,671 | 2,479,480 / 2,479,476 | 5,914,872 / 5,896,681 | [55_wisconsin/VALIDATION.md](55_wisconsin/VALIDATION.md) |
 | Wyoming | 456 / 456 | 243,318 / 243,318 | 582,397 / 581,914 | [56_wyoming/VALIDATION.md](56_wyoming/VALIDATION.md) |
+
+<!-- motionworks-footer -->
+---
+
+The ACS Digital Population is published by [Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). It is built with the methods behind [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population); read more in [Population Intelligence](https://www.mworks.com/docs/motionworks-methods/methods-population-intelligence/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). Questions or feedback: [contact us](https://www.mworks.com/company/contact/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).

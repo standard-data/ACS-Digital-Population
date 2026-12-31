@@ -1,3 +1,6 @@
+<!-- motionworks-logo -->
+<a href="https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/motionworks-logo-white.png"><img src="../../assets/motionworks-logo.svg" alt="Motionworks" height="32" align="right"></picture></a>
+
 # District of Columbia: validation
 
 Release 2024 (ACS 5-Year 2020–2024). Data file: `2024_11_district_of_columbia.zip` on the [2024 release](https://github.com/standard-data/ACS-Digital-Population/releases/tag/2024). [All states](../VALIDATION.md).
@@ -195,3 +198,8 @@ Each controlled variable is compared with its control total, the ACS 5-year esti
 | Preschool | 14,403 | 13,344 | -1,059 (-7.4%) | 89.5% | -19 to +5 |
 | College undergraduate | 37,789 | 37,255 | -534 (-1.4%) | 90.3% | -15 to +5 |
 | Graduate or professional school | 22,757 | 21,977 | -780 (-3.4%) | 92.4% | -11 to +5 |
+
+<!-- motionworks-footer -->
+---
+
+The ACS Digital Population is published by [Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). It is built with the methods behind [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population); read more in [Population Intelligence](https://www.mworks.com/docs/motionworks-methods/methods-population-intelligence/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). Questions or feedback: [contact us](https://www.mworks.com/company/contact/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).

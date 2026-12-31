@@ -1,3 +1,6 @@
+<!-- motionworks-logo -->
+<a href="https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/motionworks-logo-white.png"><img src="../../assets/motionworks-logo.svg" alt="Motionworks" height="32" align="right"></picture></a>
+
 # Oklahoma: validation
 
 Release 2024 (ACS 5-Year 2020–2024). Data file: `2024_40_oklahoma.zip` on the [2024 release](https://github.com/standard-data/ACS-Digital-Population/releases/tag/2024). [All states](../VALIDATION.md).
@@ -271,3 +274,8 @@ Each controlled variable is compared with its control total, the ACS 5-year esti
 | Preschool | 58,266 | 55,107 | -3,159 (-5.4%) | 96.0% | -7 to +2 |
 | College undergraduate | 188,129 | 184,259 | -3,870 (-2.1%) | 93.2% | -9 to +5 |
 | Graduate or professional school | 45,090 | 42,942 | -2,148 (-4.8%) | 96.9% | -3 to +1 |
+
+<!-- motionworks-footer -->
+---
+
+The ACS Digital Population is published by [Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). It is built with the methods behind [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population); read more in [Population Intelligence](https://www.mworks.com/docs/motionworks-methods/methods-population-intelligence/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). Questions or feedback: [contact us](https://www.mworks.com/company/contact/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).

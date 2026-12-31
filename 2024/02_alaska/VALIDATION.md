@@ -1,3 +1,6 @@
+<!-- motionworks-logo -->
+<a href="https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/motionworks-logo-white.png"><img src="../../assets/motionworks-logo.svg" alt="Motionworks" height="32" align="right"></picture></a>
+
 # Alaska: validation
 
 Release 2024 (ACS 5-Year 2020–2024). Data file: `2024_02_alaska.zip` on the [2024 release](https://github.com/standard-data/ACS-Digital-Population/releases/tag/2024). [All states](../VALIDATION.md).
@@ -222,3 +225,8 @@ Each controlled variable is compared with its control total, the ACS 5-year esti
 | Preschool | 9,460 | 8,482 | -978 (-10.3%) | 93.8% | -11 to +2 |
 | College undergraduate | 27,465 | 27,153 | -312 (-1.1%) | 88.9% | -15 to +10 |
 | Graduate or professional school | 8,323 | 7,884 | -439 (-5.3%) | 96.0% | -6 to +2 |
+
+<!-- motionworks-footer -->
+---
+
+The ACS Digital Population is published by [Motionworks](https://www.mworks.com/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). It is built with the methods behind [Popcast™ Digital Pop](https://www.mworks.com/docs/digital-pop-us/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population); read more in [Population Intelligence](https://www.mworks.com/docs/motionworks-methods/methods-population-intelligence/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population). Questions or feedback: [contact us](https://www.mworks.com/company/contact/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).
