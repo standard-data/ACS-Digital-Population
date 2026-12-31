@@ -1,6 +1,184 @@
 # Release 2024 validation
 
-ACS 5-Year 2020–2024. Each state page compares the digital population with its control totals, the ACS 5-year estimates, in every block group, with a page for each county.
+<picture>
+  <source srcset="charts/dark/at_a_glance.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/at_a_glance.png" alt="ACS Digital Population 2024 at a glance" />
+</picture>
+
+The ACS Digital Population is a synthetic copy of the United States population, built one person and one household at a time to match the Census Bureau's 2020–2024 American Community Survey (ACS) 5-year estimates in every block group. No one in it is a real person.
+
+This page checks that it adds up, at two levels:
+
+- **National.** Do the totals and distributions match the ACS?
+- **Neighborhood.** In each of the 237,672 block groups with residents, does the digital population match that block group's ACS counts?
+
+Each state page below goes one level further, to every county.
+
+# Validation at National Level
+
+The charts in this section compare the digital population with the sum of the ACS block-group estimates it was built to match.
+
+## Total Households and Population
+
+The digital population has **129,209,414 households**, **8,198,719 group-quarters residents** and **332,774,614 people**.
+
+- Households are within 78 of the ACS total of 129,209,336.
+- Households and group-quarters residents together match the ACS exactly, in every block group. The digital population therefore has 78 fewer group-quarters residents than the ACS total of 8,198,797.
+- People are 2,072,516 (0.62%) below the ACS total of 334,847,130. The digital population draws households of 1 to 7 people, so it cannot reach the ACS population in block groups where the ACS implies larger households; see [Known characteristics](../README.md#known-characteristics).
+
+<picture>
+  <source srcset="charts/dark/totals.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/totals.png" alt="Total households and people, digital population and ACS" />
+</picture>
+
+## Households by Income
+
+The digital population matches the ACS in every income band, within 0.05 percentage points. Income is in 2024 dollars.
+
+<picture>
+  <source srcset="charts/dark/household_income.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/household_income.png" alt="Household income distribution, digital population and ACS" />
+</picture>
+
+## Households by Size and Vehicles
+
+- **Household size.** 22.4% of digital households have four or more people, compared with 22.1% in the ACS. One-person households are 28.5% of the digital population and 28.7% of the ACS.
+- **Vehicles.** Each vehicle category is within 0.2 percentage points of the ACS. 8.2% of digital households have no vehicle, compared with 8.4% in the ACS.
+
+<picture>
+  <source srcset="charts/dark/household_size_vehicles.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/household_size_vehicles.png" alt="Household size and vehicles available, digital population and ACS" />
+</picture>
+
+## Population by Age and Sex
+
+The age pyramid shows the share of the population in each five-year age group, with the ACS shown as diamonds for comparison.
+
+<picture>
+  <source srcset="charts/dark/age_sex.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/age_sex.png" alt="Population pyramid by age and sex" />
+</picture>
+
+## Population by Race and Hispanic Origin
+
+The Census Bureau treats race and Hispanic origin as separate questions. A person of any race can be Hispanic. Each bar shows the non-Hispanic share in the darker color and the Hispanic share in the lighter color. 19.1% of the digital population is Hispanic, compared with 19.3% in the ACS.
+
+<picture>
+  <source srcset="charts/dark/race_ethnicity.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/race_ethnicity.png" alt="Population by race and Hispanic origin, digital population and ACS" />
+</picture>
+
+# Validation at Neighborhood Level
+
+Every block group is checked against its own ACS counts. A count is within tolerance when the digital population is within 5 households or 10 people of the ACS. Across all 19,726,776 block-group counts, 91.7% are within tolerance.
+
+- 99.92% of block groups match their household count exactly, and 100.00% are within 5.
+- 72.4% of block groups are within 10 people of their ACS population.
+
+<picture>
+  <source srcset="charts/dark/nbhd_by_size.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_by_size.png" alt="Accuracy by neighborhood size" />
+</picture>
+
+## Households and group quarters
+
+<picture>
+  <source srcset="charts/dark/nbhd_households_group_quarters.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_households_group_quarters.png" alt="Neighborhood accuracy: households and group quarters" />
+</picture>
+
+## Household size
+
+<picture>
+  <source srcset="charts/dark/nbhd_household_size.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_household_size.png" alt="Neighborhood accuracy: household size" />
+</picture>
+
+## Household income
+
+<picture>
+  <source srcset="charts/dark/nbhd_household_income.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_household_income.png" alt="Neighborhood accuracy: household income" />
+</picture>
+
+## Vehicles available
+
+<picture>
+  <source srcset="charts/dark/nbhd_vehicles_available.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_vehicles_available.png" alt="Neighborhood accuracy: vehicles available" />
+</picture>
+
+## Homeownership and children
+
+<picture>
+  <source srcset="charts/dark/nbhd_homeownership_children.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_homeownership_children.png" alt="Neighborhood accuracy: homeownership and children" />
+</picture>
+
+## Total population and sex
+
+<picture>
+  <source srcset="charts/dark/nbhd_total_population_sex.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_total_population_sex.png" alt="Neighborhood accuracy: total population and sex" />
+</picture>
+
+## Age
+
+<picture>
+  <source srcset="charts/dark/nbhd_age.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_age.png" alt="Neighborhood accuracy: age" />
+</picture>
+
+## Race and Hispanic origin
+
+<picture>
+  <source srcset="charts/dark/nbhd_race_hispanic_origin.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_race_hispanic_origin.png" alt="Neighborhood accuracy: race and hispanic origin" />
+</picture>
+
+## Work and commute
+
+<picture>
+  <source srcset="charts/dark/nbhd_work_commute.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_work_commute.png" alt="Neighborhood accuracy: work and commute" />
+</picture>
+
+## Marital status
+
+<picture>
+  <source srcset="charts/dark/nbhd_marital_status.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_marital_status.png" alt="Neighborhood accuracy: marital status" />
+</picture>
+
+## Language spoken at home
+
+<picture>
+  <source srcset="charts/dark/nbhd_language_spoken_at_home.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_language_spoken_at_home.png" alt="Neighborhood accuracy: language spoken at home" />
+</picture>
+
+## Educational attainment
+
+<picture>
+  <source srcset="charts/dark/nbhd_educational_attainment.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_educational_attainment.png" alt="Neighborhood accuracy: educational attainment" />
+</picture>
+
+## School enrollment
+
+<picture>
+  <source srcset="charts/dark/nbhd_school_enrollment.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/nbhd_school_enrollment.png" alt="Neighborhood accuracy: school enrollment" />
+</picture>
+
+# Validation by State
+
+The share of block-group counts within tolerance ranges from 85.3% in Louisiana to 95.4% in Vermont. Select a state below for its full breakdown, with a page for each county.
+
+<picture>
+  <source srcset="charts/dark/state_map.png" media="(prefers-color-scheme: dark)" />
+  <img src="charts/state_map.png" alt="Neighborhood accuracy by state" />
+</picture>
 
 | State | Block groups with residents (control / digital) | Households (control / digital) | Population (control / digital) | Validation |
 | :--- | ---: | ---: | ---: | :--- |
