@@ -2,12 +2,12 @@
 
 This folder runs ActivitySim's Puget Sound example model, `placeholder_psrc`, with the ACS Digital Population in place of the example's own synthetic population. The example's zones, travel times (skims) and land use stay as they are. Only the households and persons change.
 
-The example uses the Puget Sound Regional Council's (PSRC) zones for King, Kitsap, Pierce and Snohomish counties, Washington. It is a two-zone model: households live in microzones (MAZ), and each MAZ sits inside one of PSRC's 3,700 travel analysis zones (TAZ). Its model files start from ActivitySim's MTC example: they use the same input columns and codes, and most of its expression files are the same as the MTC example's. The `placeholder_psrc` example covers 27 zones and 487 microzones in Seattle's Magnolia and north Queen Anne neighborhoods.
+The example uses the Puget Sound Regional Council's (PSRC) zones for King, Kitsap, Pierce and Snohomish counties, Washington. It is a two-zone model: households live in microzones (MAZ), and each MAZ sits inside one of PSRC's 3,700 travel analysis zones (TAZ). Its model files start from ActivitySim's MTC example: they use the same input columns and codes, and most of its expression files are the same as the MTC example's. The `placeholder_psrc` example covers 27 zones and 487 microzones in Seattle's Magnolia, Interbay and north Queen Anne neighborhoods.
 
 | File | What it is |
 | :--- | :--- |
 | `to_psrc.py` | Converts the release's Washington files to the example's `households.csv` and `persons.csv`. |
-| `block_group_to_taz.csv` | Share of each Puget Sound block group's 2020 population in each [PSRC zone](https://services6.arcgis.com/GWxg6t7KXELn1thE/arcgis/rest/services/Transportation_Analysis_Zones_2010/FeatureServer/0). Each 2020 Census block goes to the zone that contains its internal point. It covers the 3,444 zones of the whole-region example. |
+| `block_group_to_taz.csv` | Share of each Puget Sound block group's 2020 population in each [PSRC zone](https://services6.arcgis.com/GWxg6t7KXELn1thE/arcgis/rest/services/Transportation_Analysis_Zones_2010/FeatureServer/0). Each 2020 Census block goes to the zone that contains its internal point; blocks in the 256 zones the whole-region example leaves out go to the nearest kept zone. It covers the 3,444 zones of the whole-region example. |
 
 Tested with ActivitySim 1.6.0 and Python 3.11.
 
@@ -18,7 +18,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
    ```
    python -m venv venv
    source venv/bin/activate
-   pip install activitysim
+   pip install activitysim==1.6.0
    ```
 
 2. **Create the PSRC example.** This copies the example's configuration, zones and skims into `placeholder_psrc/`.
@@ -29,7 +29,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
 
 3. **Download the Washington file**, [`2024_53_washington.zip`](https://github.com/standard-data/ACS-Digital-Population/releases/download/2024/2024_53_washington.zip), from this repository's [Releases](https://github.com/standard-data/ACS-Digital-Population/releases) page. Leave it zipped.
 
-4. **Convert it.** With this folder's `to_psrc.py` and `block_group_to_taz.csv` side by side:
+4. **Convert it.** From the folder that holds `placeholder_psrc/` and the zip, with this folder's `to_psrc.py` and `block_group_to_taz.csv` copied alongside:
 
    ```
    python to_psrc.py --zip 2024_53_washington.zip \
@@ -37,7 +37,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
        --out placeholder_psrc/data_acsdp
    ```
 
-   It reads the four Puget Sound counties, keeps the households in the example's 27 zones, and writes `households.csv` and `persons.csv` to `placeholder_psrc/data_acsdp/`. It prints `wrote 17,791 households and 35,799 persons in 482 MAZs of 27 TAZs`.
+   It reads the four Puget Sound counties, keeps the households in the example's 27 zones, and writes `households.csv` and `persons.csv` to `placeholder_psrc/data_acsdp/`. It prints `wrote 17,791 households and 35,799 persons in 482 MAZs of 27 TAZs to placeholder_psrc/data_acsdp`.
 
 5. **Run the model.**
 
@@ -52,13 +52,13 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
 
 ### Other PSRC examples
 
-`placeholder_psrc_seattle` (781 zones, 8,400 microzones) and `placeholder_psrc_full` (3,444 zones, 43,589 microzones) use the same zones, configuration and population format. The converter works for them: point `--land-use` at that example's `data/land_use.csv`. For `placeholder_psrc_seattle` it prints `wrote 388,651 households and 750,665 persons in 8,350 MAZs of 773 TAZs`.
+`placeholder_psrc_seattle` (781 zones, 8,400 microzones) and `placeholder_psrc_full` (3,444 zones, 43,589 microzones) use the same zones, configuration and population format. The converter works for them: point `--land-use` at that example's `data/land_use.csv`. For `placeholder_psrc_seattle` it prints `wrote 388,651 households and 750,665 persons in 8,350 MAZs of 773 TAZs to placeholder_psrc_seattle/data_acsdp`.
 
-We could not run `placeholder_psrc_seattle` with ActivitySim 1.6.0, even on its own population. Its `land_use.csv` has `-1` in every microzone for five employment columns (`HEREMPN`, `FPSEMPN`, `OTHEMPN`, `AGREMPN`, `MWTEMPN`) and for `COLLPTE`. The trip destination model takes the logarithm of 1 plus size terms built from these columns. Many size terms are below -1, so the model gets invalid utilities. In a test with 5,000 households, it skipped 42% of them and stopped at `trip_destination`. The whole-region example's `land_use.csv` has the same `-1` columns. We did not try to run it. The small `placeholder_psrc` example has real values in these columns and runs.
+We could not run `placeholder_psrc_seattle` with ActivitySim 1.6.0, even on its own population. Its `land_use.csv` has `-1` in every microzone for five employment columns (`HEREMPN`, `FPSEMPN`, `OTHEMPN`, `AGREMPN`, `MWTEMPN`) and for `COLLPTE`. The trip destination model takes the logarithm of 1 plus size terms built from these columns. Many size terms are below -1, so the model gets invalid utilities. The tour-level location models drop zones with size terms of zero or less; trip destination does not. In a test with 5,000 households, it skipped 42% of them and stopped at `trip_destination`, where ActivitySim 1.6.0 stops once more than 0.1% of households are skipped. The `-1` values look like placeholders for missing data rather than employment counts: PSRC's input script fills columns missing from its data with -1. The whole-region example's `land_use.csv` has the same `-1` columns. We did not try to run it. The small `placeholder_psrc` example has real values in these columns and runs.
 
 ## Expected results
 
-Each run of the steps above took about 3 minutes on a laptop: ActivitySim runs on one processor core with these settings. Your numbers should match these closely; a different `--seed` moves them slightly.
+Each run of the steps above took about 3 minutes on a laptop: ActivitySim runs on one processor core with these settings. Following these steps reproduces these numbers exactly. A different `--seed` for `to_psrc.py` draws different zones and changes the ACS Digital Population column slightly.
 
 | Result, all households | Example's population | ACS Digital Population |
 | :--- | ---: | ---: |
@@ -67,7 +67,7 @@ Each run of the steps above took about 3 minutes on a laptop: ActivitySim runs o
 | Persons per household | 2.12 | 2.01 |
 | Workers per household | 1.29 | 1.25 |
 | Vehicles per household | 1.79 | 1.66 |
-| Median household income, 2015 dollars | $113,000 | $108,850 |
+| Median household income (ours in 2015 dollars; the example's unadjusted, 2013–2017) | $113,000 | $108,850 |
 | Tours per person | 1.36 | 1.35 |
 | Trips per person | 3.37 | 3.36 |
 
@@ -80,7 +80,7 @@ Each run of the steps above took about 3 minutes on a laptop: ActivitySim runs o
 | Taxi or ride-hailing | 2.5 | 2.6 |
 | Transit | 0.0 | 0.0 |
 
-Vehicles per household are the model's own choices (its auto ownership step), not the input `VEHICL`. This example's model chose no transit tours with either population; we did not find out why.
+Vehicles per household are the model's own choices (its auto ownership step), not the input `VEHICL`. This example's model chose no transit tours with either population; we did not find out why. The example's own test results in ActivitySim have no transit trips either, and in its skims only walk to local bus has travel times.
 
 ## How the conversion works
 
@@ -92,7 +92,7 @@ We found no public map of PSRC's microzones, so the microzone is not placed from
 
 | Example column | From |
 | :--- | :--- |
-| `HHID` | A number from 1, in `household_id` order |
+| `HHID` | A number in `household_id` order, counted over the four counties before the example's zones are kept, so it does not start at 1 |
 | `MAZ` | The drawn microzone |
 | `income` | `household_income` in 2015 dollars: times 237.017 / 313.689, the U.S. CPI-U annual averages for 2015 and 2024. Losses become 0, as in the example. Pass `--income-factor` for another release year. |
 | `PERSONS` | Number of persons |
@@ -153,7 +153,7 @@ The whole-region example leaves out 256 of PSRC's 3,700 zones: the ones with no 
 The example's synthetic population appears to represent PSRC's 2018 base year: its households are drawn from ACS 2013–2017 records, and PSRC's ActivitySim input script builds it from PSRC's 2018 synthetic population. The ACS Digital Population represents 2020–2024, so some differences are real change, not errors:
 
 * **Group quarters.** The example's population has no group quarters: its households are all `HHT` 1 to 7, and its land use counts only household population. Ours includes 1,525 group-quarters residents in these zones as one-person households with `HHT` 0 and income 0. Most of the gap in persons per household and in median income comes from them. Without them, our 16,266 households have 2.11 persons each and a median income of $122,552 in 2015 dollars, against the example's 2.12 and $113,000.
-* **More households.** The ACS 2020–2024 estimates put 18,031 households in the block groups that make up these zones, 3% more than their 2020 Census housing units. The digital population matches the ACS estimates. See [Known characteristics](../../README.md#known-characteristics) on block-group margins of error.
+* **More households.** Weighted by each block group's share in these zones, the ACS 2020–2024 estimates put 16,281 households here, 3% more than the 15,820 2020 Census housing units. Our 16,266 households are 9% more than the example's 14,871. The digital population matches the ACS estimates. See [Known characteristics](../../README.md#known-characteristics) on block-group margins of error.
 * **A different age and work mix.** 17.1% of our persons are under 18 and 12.4% are 65 or older, against 12.8% and 8.7% in the example. We have fewer non-workers age 16–64 (8.3% of persons against 14.2%) and fewer part-time workers (9.6% against 14.8%). Age and sex are matched to ACS block-group totals; see the release's validation reports.
-* **Fewer vehicles in the input.** Our households have 1.33 vehicles each in `VEHICL`, against 2.00 in the example. The model replaces `VEHICL` with its own auto ownership choice, so this input does not reach the results above.
+* **Fewer vehicles in the input.** Our households have 1.45 vehicles each in `VEHICL` (1.33 counting group-quarters residents as 0), against 2.00 in the example. The model replaces `VEHICL` with its own auto ownership choice, so this input does not reach the results above.
 * **No household has more than 7 people.** See [Known characteristics](../../README.md#known-characteristics). In these zones the example has no household above 6 people either, so the cap makes no difference here. The Seattle example has households of up to 25.

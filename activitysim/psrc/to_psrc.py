@@ -20,8 +20,8 @@ Group-quarters residents become one-person households with HHT 0, income 0 and
 
 Example:
     python to_psrc.py --zip 2024_53_washington.zip \\
-        --land-use placeholder_psrc_seattle/data/land_use.csv \\
-        --out placeholder_psrc_seattle/data_acsdp
+        --land-use placeholder_psrc/data/land_use.csv \\
+        --out placeholder_psrc/data_acsdp
 """
 
 import argparse
