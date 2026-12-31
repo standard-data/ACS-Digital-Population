@@ -159,11 +159,11 @@ The model works out employment, student and person type itself (`configs/annotat
 * Each zone's area in acres matches the land use's `acres` to within one acre.
 * Zone by zone, 2020 Census housing units correlate 0.96 with the land use's households.
 
-A household drawn into a Fulton County zone can come from a block group just over the county line: the 2010 zone edges and the 2020 blocks do not line up exactly. This applies to 494 people across the whole region.
+A household drawn into a Fulton County zone can come from a block group across the county line: the 2010 zone edges and the 2020 blocks do not line up exactly. This applies to 494 people across the whole region.
 
 ## How it differs from the example's population
 
-The example's synthetic population is built from 2007–2011 PUMS records. The ACS Digital Population represents 2020–2024, so some differences are real change, not errors:
+The example's synthetic population is built from 2007–2011 PUMS records. The ACS Digital Population represents 2020–2024, so some differences reflect change between the two periods:
 
 * **Income is higher.** 48.0% of the households in the example's zones earn $100,000 or more in 2024 dollars ($71,708 in 2011 dollars). That matches the ACS 2020–2024 income estimates for Fulton County (47.9%; see [the county's validation report](../../2024/13_georgia/13121_fulton.md)). The example's population has 40.0% above that line (42.2% after the Census Bureau's adjustment to 2011 dollars, using the example's own `adjinc`). Its `hincp` is also the income as reported in the survey year, 2007 to 2011, without the Census Bureau's inflation adjustment.
 * **Fewer transit tours.** With higher incomes the model gives more households a car: 10.4% have none, against 11.8% with the example's population. Households without a car make 45–49% of their tours by transit; other households make 3–4%. The ACS 2020–2024 estimates have 10.0% of Fulton County households without a car (9.5% in the ACS Digital Population's own vehicle counts, which this model does not read).

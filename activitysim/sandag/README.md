@@ -11,7 +11,7 @@ The example is built on the San Diego Association of Governments' (SANDAG) ABM3 
 | :--- | :--- |
 | `to_sandag.py` | Converts the release's San Diego County files to the example's `households.csv` and `persons.csv`. |
 | `block_group_to_maz.csv` | Share of each San Diego County block group's 2020 population in each [Series 15 MGRA](https://services1.arcgis.com/HG80xaIVT1z1OdO5/ArcGIS/rest/services/Estimates_Senior_Minority_2025_MGRA/FeatureServer/0). See [Zones](#how-the-conversion-works). |
-| `np_nan_fix/` | A two-line ActivitySim extension that works around a bug in ActivitySim 1.6.0. See step 6. |
+| `np_nan_fix/` | A two-line ActivitySim extension that restores `numpy.NaN`, which ActivitySim 1.6.0 uses and NumPy 2 removed. See step 6. |
 
 Tested with ActivitySim 1.6.0, NumPy 2.4 and Python 3.11.
 
@@ -46,7 +46,7 @@ Tested with ActivitySim 1.6.0, NumPy 2.4 and Python 3.11.
 
    It reads San Diego County, keeps the households in the example's MGRAs, and writes `households.csv` and `persons.csv` to `sandag-abm3-example/data_acsdp/`. It takes about 25 seconds and prints `wrote 55,104 households and 84,472 persons in 679 zones to sandag-abm3-example/data_acsdp`. The example's `land_use.csv` (its households and population by MGRA) stays as it is, so our households can land in a few MGRAs where it has none, and the reverse.
 
-6. **Run the model.** Copy this folder's `np_nan_fix/` into `sandag-abm3-example/` first. ActivitySim 1.6.0 needs NumPy 2, but its school escorting model still uses `numpy.NaN`, which NumPy 2 removed; without the fix the run stops in `school_escorting` with `AttributeError: np.NaN was removed in the NumPy 2.0 release`. This happens with the example's own population too. The fix is proposed upstream in [ActivitySim PR #1158](https://github.com/ActivitySim/activitysim/pull/1158).
+6. **Run the model.** Copy this folder's `np_nan_fix/` into `sandag-abm3-example/` first. ActivitySim 1.6.0 needs NumPy 2, but its school escorting model uses `numpy.NaN`, which NumPy 2 removed; without the fix the run stops in `school_escorting` with `AttributeError: np.NaN was removed in the NumPy 2.0 release`. This happens with the example's own population too. The fix is proposed upstream in [ActivitySim PR #1158](https://github.com/ActivitySim/activitysim/pull/1158).
 
    ```
    cd sandag-abm3-example

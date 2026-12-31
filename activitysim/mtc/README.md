@@ -138,9 +138,9 @@ Each code takes the value of the first rule that matches.
 
 ## How it differs from the example's population
 
-The example's synthetic population comes with Travel Model One. The ACS Digital Population represents 2020–2024, so some differences are real change, not errors:
+The example's synthetic population comes with Travel Model One. The ACS Digital Population represents 2020–2024, so some differences reflect change between the two periods:
 
-* **Income is much higher.** About 40% of San Francisco households earn over $100,000 in 2000 dollars ($182,000 in 2024 dollars). That matches the ACS 2020–2024 income estimates for San Francisco. The example's population has 23% of households above that line.
+* **Income is higher.** About 40% of San Francisco households earn over $100,000 in 2000 dollars ($182,000 in 2024 dollars). That matches the ACS 2020–2024 income estimates for San Francisco. The example's population has 23% of households above that line.
 * **Fewer households.** 390,242 households and group-quarters residents, against the example's 412,758.
 * **No household has more than 7 people.** See [Known characteristics](../../README.md#known-characteristics).
 
