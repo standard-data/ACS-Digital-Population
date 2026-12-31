@@ -91,6 +91,10 @@ The `pums_*` fields and `person_number` are copied unchanged from each person's 
 
 # Using it with ActivitySim
 
+**Worked example.** [`activitysim/mtc/`](activitysim/mtc/) runs ActivitySim's San Francisco example model on this data, start to finish: install, convert, run, and the results to expect. [`activitysim/`](activitysim/) also has a script that builds the block group crosswalk for any model's zones, and notes on adapting the example to another model.
+
+The general recipe:
+
 ActivitySim reads one households table and one persons table for the model region. To build them, read the counties in your region and stack them:
 
 ```python
