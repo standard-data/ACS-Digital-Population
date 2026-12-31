@@ -19,7 +19,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
    ```
    python -m venv venv
    source venv/bin/activate
-   pip install activitysim
+   pip install activitysim==1.6.0
    ```
 
 2. **Create the MWCOG example.** This downloads the example's configuration, zones and skims into `prototype_mwcog/`.
@@ -37,7 +37,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
 
    The 53-zone example only needs the District of Columbia, but the converter reads every county of the model region, so it asks for all four.
 
-4. **Convert them.** With this folder's `to_mwcog.py` and `block_group_to_taz.csv` side by side:
+4. **Convert them.** From the folder that holds `prototype_mwcog/` and the zips, with this folder's `to_mwcog.py` and `block_group_to_taz.csv` copied alongside:
 
    ```
    python to_mwcog.py \
@@ -47,7 +47,7 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
        --out prototype_mwcog/data_acsdp
    ```
 
-   It reads the 26 counties and cities of the model region, keeps the households in the example's 53 zones, and writes `combined_synthetic_hh_2018.csv` and `combined_synthetic_per_2018.csv` to `prototype_mwcog/data_acsdp/`. It prints `wrote 26,384 households and 34,362 persons in 33 zones to prototype_mwcog/data_acsdp (10,073 households outside the model region left out)`. It takes under a minute.
+   It reads the 26 counties and cities of the model region, keeps the households in the example's 53 zones, and writes `combined_synthetic_hh_2018.csv` and `combined_synthetic_per_2018.csv` to `prototype_mwcog/data_acsdp/`. It prints `wrote 26,384 households and 34,362 persons in 33 zones to prototype_mwcog/data_acsdp (10,073 households outside the model region left out)`. 16 of the example's 53 zones have no residents. It takes under a minute.
 
 5. **Run the model.** Copy this folder's `configs_fix/` into `prototype_mwcog/`, then:
 
@@ -66,13 +66,13 @@ Tested with ActivitySim 1.6.0 and Python 3.11.
 
 ### The configuration fix
 
-Run on all its households, the example stops with an error in `mandatory_tour_frequency` (`IndexError: index -99 is out of bounds`), with its own population as well as with ours. The cause is in the example's daily activity pattern model (`cdap`). It chooses patterns jointly for the first five members of a household and gives every other member a pattern drawn from fixed shares by person type. Those shares ignore working from home. So a sixth or later member who is a worker and works from home can get a mandatory pattern, which the model's utilities rule out for the first five members. That person has no usual work place, so every mandatory tour option is unavailable, and ActivitySim 1.6.0 fails on the skipped choice. In our runs it hit three people in 11-person households of the example's population, and one person in a 6-person household of ours. The same fix is in ActivitySim's SEMCOG example already, and is proposed for the MWCOG example in [ActivitySim PR #1157](https://github.com/ActivitySim/activitysim/pull/1157).
+Run on all its households, ActivitySim 1.6.0's `prototype_mwcog` stops with an error in `mandatory_tour_frequency` (`IndexError: index -99 is out of bounds`), with its own population as well as with ours. The cause is in the example's daily activity pattern model (`cdap`). It chooses patterns jointly for five members of a household (up to two workers and three children first, then others at random) and gives every other member a pattern drawn from fixed shares by person type. Those shares ignore working from home. So a worker beyond those five who works from home can get a mandatory pattern, which the model's utilities rule out for the members it models jointly. That person has no usual work place, so every mandatory tour option is unavailable, and ActivitySim 1.6.0 fails on the skipped choice. In our runs it hit three people in 11-person households of the example's population, and one person in a 6-person household of ours. The same fix is in ActivitySim's SEMCOG example already, and we have proposed it for the MWCOG example in [ActivitySim PR #1157](https://github.com/ActivitySim/activitysim/pull/1157).
 
-`configs_fix/cdap_fixed_relative_proportions.csv` is the example's file with the full-time and part-time worker rows each split in two. Workers who do not work from home keep the example's shares. Workers who work from home get no chance of a mandatory pattern, and their other two patterns keep their relative shares. Nothing else changes. The error needs a household of six or more people, so a small sample may not meet it; we have not run the example's default 100-household sample.
+`configs_fix/cdap_fixed_relative_proportions.csv` is the example's file with the full-time and part-time worker rows each split in two. Workers who do not work from home keep the example's shares. Workers who work from home get no chance of a mandatory pattern, and their other two patterns keep their relative shares. Nothing else changes. The error needs a household of six or more people; the example's default 100-household sample runs without the fix on both populations.
 
 ## Expected results
 
-Each run of the steps above took about 3 minutes on a laptop: ActivitySim runs on one processor core with these settings. Your numbers should match these closely; a different `--seed` moves them slightly.
+Each run of the steps above took about 3 minutes on a laptop: ActivitySim runs on one processor core with these settings. Following these steps reproduces these numbers exactly. A different `--seed` for `to_mwcog.py` draws different zones and changes the ACS Digital Population column slightly.
 
 | Result, all households in the 53 zones | Example's population | ACS Digital Population |
 | :--- | ---: | ---: |
@@ -150,7 +150,7 @@ The example's synthetic population comes with the Gen3 model and represents 2018
 * **Slightly fewer households.** 20,810 households, against the example's 21,768. Across the whole model region it is the other way round: 2,821,845 households against 2,704,396, and zone by zone the two correlate at 0.98.
 * **Lower income in these zones, not in the region.** The median household income in the 53 zones is $86,530 in 2018 dollars, against the example's $95,289. Across the whole model region the two medians are close: $102,492 and $101,309.
 * **Fewer vehicles in the input.** 60% of households in these zones have no vehicle in the ACS Digital Population, against 48% in the example's population. The model chooses each household's vehicles itself, and leaves 48% of the example's households and group-quarters residents and 45% of ours without a vehicle, so the input difference does not carry through.
-* **No household has more than 7 people.** The example's population has 124 households of 6 or more people in these zones, some of 11; ours has 20, none above 7. Across the region, 1.4% of the example's households have 8 or more people. See [Known characteristics](../../README.md#known-characteristics).
-* **No income for group-quarters residents.** The release has no income for group-quarters residents, so their `hhincadj` is 0. In the example's population they carry their own income, mostly small. The model puts both in its lowest income group (under $50,000) either way.
+* **No household has more than 7 people.** The example's population has 124 households of 6 or more people in these zones, some of 11; ours has 20, none above 7. Across the region, 1.5% of the example's households have 8 or more people. See [Known characteristics](../../README.md#known-characteristics).
+* **No income for group-quarters residents.** The release has no income for group-quarters residents, so their `hhincadj` is 0. In the example's population they carry their own income, mostly small. The model puts all of ours, and 99% of the example's, in its lowest income group ($50,000 or less).
 
-What we did not test: the full-region `prototype_mwcog_full`, the multiprocess `configs_mp` setup, other `--seed` values, and the example's default 100-household sample.
+What we did not test: the full-region `prototype_mwcog_full`, the multiprocess `configs_mp` setup, and other `--seed` values.

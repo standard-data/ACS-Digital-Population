@@ -26,7 +26,7 @@ use it for prototype_mwcog (53 zones).
 Example:
     python to_mwcog.py --zip 2024_11_district_of_columbia.zip 2024_24_maryland.zip \\
         2024_51_virginia.zip 2024_54_west_virginia.zip \\
-        --land-use prototype_mwcog/data/land_use.csv --out prototype_mwcog/data_acsdp
+        --land-use prototype_mwcog/data/LU_taz3722_rnd91a_2018_adj_enrollment.csv --out prototype_mwcog/data_acsdp
 """
 
 import argparse
