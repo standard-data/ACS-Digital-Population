@@ -1,0 +1,48 @@
+# Settings for the ACS Digital Population: the example's settings.yaml without the
+# input_checker step. Its land-use checks require each MAZ's household and
+# population totals to equal the example's own population, which any other
+# population fails. Every other setting comes from configs/settings.yaml.
+inherit_settings: True
+
+models:
+  - initialize_landuse
+  - initialize_households
+  - compute_accessibility
+  - school_location
+  - university_location_zone_override
+  - workplace_location
+  - work_from_home
+  - transit_pass_subsidy
+  - transit_pass_ownership
+  - auto_ownership_simulate
+  - free_parking
+  - telecommute_frequency
+  - cdap_simulate
+  - mandatory_tour_frequency
+  - mandatory_tour_scheduling
+  - joint_tour_frequency
+  - joint_tour_composition
+  - joint_tour_participation
+  - joint_tour_destination
+  - joint_tour_scheduling
+  - non_mandatory_tour_frequency
+  - non_mandatory_tour_destination
+  - non_mandatory_tour_scheduling
+  - tour_mode_choice_simulate
+  - atwork_subtour_frequency
+  - atwork_subtour_destination
+  - atwork_subtour_scheduling
+  - atwork_subtour_mode_choice
+  - stop_frequency
+  - trip_purpose
+  - trip_destination
+  - trip_purpose_and_destination
+  - trip_destination_univ_zone_override
+  - parking_location_choice_at_university
+  - trip_scheduling
+  - stop_frequency_university_parking
+  - trip_mode_choice
+  - write_data_dictionary
+  - track_skim_usage
+  - write_tables
+  - write_trip_matrices
