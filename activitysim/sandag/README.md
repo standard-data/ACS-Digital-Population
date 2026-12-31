@@ -19,7 +19,7 @@ Tested with ActivitySim 1.6.0, NumPy 2.4 and Python 3.11.
    ```
    python -m venv venv
    source venv/bin/activate
-   pip install activitysim
+   pip install activitysim==1.6.0
    ```
 
 2. **Get the SANDAG example.** It is not in `activitysim create`; it lives in its own repository. Clone the release that pairs with ActivitySim 1.6 (about 600 MB, most of it skims):
@@ -30,9 +30,9 @@ Tested with ActivitySim 1.6.0, NumPy 2.4 and Python 3.11.
 
 3. **Download the California file**, [`2024_06_california.zip`](https://github.com/standard-data/ACS-Digital-Population/releases/download/2024/2024_06_california.zip), from this repository's [Releases](https://github.com/standard-data/ACS-Digital-Population/releases) page. Leave it zipped.
 
-4. **Download the California PUMS files** of the release's PUMS vintage, the ACS 2020–2024 5-year PUMS: [`csv_hca.zip`](https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_hca.zip) (households, 99 MB) and [`csv_pca.zip`](https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_pca.zip) (persons, 268 MB). Leave them zipped. The model reads three fields the release does not carry: building type, industry and occupation. The converter takes them from each record's PUMS source.
+4. **Download the California PUMS files** of the release's PUMS vintage, the ACS 2020–2024 5-year PUMS: [`csv_hca.zip`](https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_hca.zip) (households, 99 MB) and [`csv_pca.zip`](https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_pca.zip) (persons, 268 MB). Leave them zipped. The model reads three PUMS fields the release does not carry: building type (`BLD`), industry (`NAICSP`) and SOC occupation (`SOCP`; the release has the Census `OCCP` code, not SOC). The converter takes them from each record's PUMS source.
 
-5. **Convert it.** With this folder's `to_sandag.py` and `block_group_to_maz.csv` side by side:
+5. **Convert it.** From the folder that holds `sandag-abm3-example/` and the zips, with this folder's `to_sandag.py` and `block_group_to_maz.csv` copied alongside:
 
    ```
    python to_sandag.py --zip 2024_06_california.zip \
@@ -41,7 +41,7 @@ Tested with ActivitySim 1.6.0, NumPy 2.4 and Python 3.11.
        --out sandag-abm3-example/data_acsdp
    ```
 
-   It reads San Diego County, keeps the households in the example's MGRAs, and writes `households.csv` and `persons.csv` to `sandag-abm3-example/data_acsdp/`. It takes about 25 seconds and prints `wrote 55,104 households and 84,472 persons in 679 zones`.
+   It reads San Diego County, keeps the households in the example's MGRAs, and writes `households.csv` and `persons.csv` to `sandag-abm3-example/data_acsdp/`. It takes about 25 seconds and prints `wrote 55,104 households and 84,472 persons in 679 zones to sandag-abm3-example/data_acsdp`. The example's `land_use.csv` (its households and population by MGRA) stays as it is, so our households can land in a few MGRAs where it has none, and the reverse.
 
 6. **Run the model.** Copy this folder's `np_nan_fix/` into `sandag-abm3-example/` first. ActivitySim 1.6.0 needs NumPy 2, but its school escorting model still uses `numpy.NaN`, which NumPy 2 removed; without the fix the run stops in `school_escorting` with `AttributeError: np.NaN was removed in the NumPy 2.0 release`. This happens with the example's own population too. The fix is proposed upstream in [ActivitySim PR #1158](https://github.com/ActivitySim/activitysim/pull/1158).
 
@@ -61,7 +61,7 @@ Tested with ActivitySim 1.6.0, NumPy 2.4 and Python 3.11.
 
 ## Expected results
 
-Each run of the steps above took about 16 minutes on a laptop: ActivitySim runs on one processor core with these settings. Your numbers should match these closely; a different `--seed` moves them slightly.
+Each run of the steps above took about 17 minutes on a laptop: ActivitySim runs on one processor core with these settings. Following these steps reproduces these numbers exactly. A different `--seed` for `to_sandag.py` draws different zones and changes them slightly.
 
 | Result, all households in the test data | Example's population | ACS Digital Population |
 | :--- | ---: | ---: |
@@ -94,9 +94,9 @@ Both runs write three `ERROR` lines to the log, with either population: two abou
 
 **Zones.** Each household is placed in one MGRA. Its block group's shares in `block_group_to_maz.csv` are the chances of each MGRA, and a random draw keyed on the `household_id` picks one. The same inputs always give the same MGRAs; `--seed` changes the draw.
 
-MGRAs are often smaller than Census blocks, so the file does not place whole blocks. It cuts each 2020 block by the MGRA polygons and splits the block's 2020 population and housing units among the pieces. A piece's weight is its MGRA's population in SANDAG's 2025 estimates (published with the polygons) times the share of the MGRA's area that lies in the piece. So a block's people go to the MGRAs where SANDAG puts people, not to parks or industrial land. Pieces with less than 1% of a block are dropped. Where every MGRA a block touches has no SANDAG population (1,814 blocks with 9,485 people), the block is split by area. A block group's share of an MGRA is its share of the block group's 2020 population (housing units if it has no population). The file has 2,057 block groups in 19,114 MGRAs.
+MGRA and block boundaries often do not line up: 43% of populated 2020 blocks overlap two or more MGRAs. So the file does not place whole blocks. It cuts each 2020 block by the MGRA polygons and splits the block's 2020 population and housing units among the pieces. A piece's weight is its MGRA's population in SANDAG's 2025 estimates (published with the polygons) times the share of the MGRA's area that lies in the piece. So a block's people go to the MGRAs where SANDAG puts people, not to parks or industrial land. Pieces that would get less than 1% of a block's people and housing units are dropped, and the rest are scaled up to the block's full count. Where every MGRA a block touches has no SANDAG population (1,814 blocks with 9,485 people), the block is split by area. A block group's share of an MGRA is its share of the block group's 2020 population (housing units if it has no population). The file has 2,057 block groups in 19,114 MGRAs.
 
-We checked the zone match three ways. The polygons' MGRA ids line up with the example's: all 862 MGRAs in the example's `land_use.csv` exist in the layer, and each lies inside the TAZ that `land_use.csv` gives it in SANDAG's [TAZ15 layer](https://geo.sandag.org/server/rest/services/Hosted/TAZ15/FeatureServer/0). The example's population by MGRA correlates 0.90 with SANDAG's 2025 estimates on the polygons. And the example's households by MGRA correlate 0.90 with the 2020 housing units this file puts in each MGRA.
+We checked the zone match three ways. The polygons' MGRA ids line up with the example's: all 862 MGRAs in the example's `land_use.csv` exist in the layer, and each lies inside the TAZ that `land_use.csv` gives it in SANDAG's [TAZ15 layer](https://geo.sandag.org/server/rest/services/Hosted/TAZ15/FeatureServer/0). The example's population by MGRA correlates 0.90 with SANDAG's 2025 estimates on the polygons. And the example's households by MGRA correlate 0.89 with the 2020 housing units this file puts in each MGRA. This check is not independent of the second, because the file splits blocks by SANDAG's population.
 
 **Households.**
 
@@ -152,7 +152,7 @@ Each code takes the value of the first rule that matches.
 | `pstudent` 3 and `age` under 6 | 8, preschool |
 | everyone else | 4, non-working adult |
 
-`educ`, educational attainment, in the three codes SANDAG documents: 0 under age 18; else 1 for `No diploma`, 9 for `High school diploma` or `Associate's degree`, and 13 for a bachelor's degree or higher. The model only counts high school graduates (`educ` 9+), and no model step uses that count.
+`educ`, educational attainment, 0 under age 18, as in the example's persons file; else one of the three codes SANDAG documents: 1 for `No diploma`, 9 for `High school diploma` or `Associate's degree`, and 13 for a bachelor's degree or higher. The model only counts high school graduates (`educ` 9+), and no model step uses that count.
 
 `soc2`, occupation: the first two digits of PUMS `SOCP` from the person's PUMS record; 0 if empty. SOC 99 is "unemployed, last worked 5 or more years ago". The model groups workers into seven occupations with it, and chooses their workplaces separately for each.
 
@@ -164,10 +164,12 @@ Each code takes the value of the first rule that matches.
 
 The example's synthetic population comes with SANDAG's ABM3, for its 2022 base year. The ACS Digital Population represents 2020–2024. The two are close on households, income and travel; these are the differences:
 
-* **Fewer persons, because no household has more than 7 people.** The example has 330 households of 8 or 11 people, holding 3,297 persons. That is the whole gap: 87,524 persons against 84,472. See [Known characteristics](../../README.md#known-characteristics).
-* **Workers per household as an input.** The example's `hworkers` does not count the workers in its own persons file: 76% of its non-group-quarters households have `hworkers` 0, but only 26% have no full- or part-time worker. The converter counts persons with `pemploy` 1 or 2, so our input averages 0.98 workers per household against the example's 0.41. Vehicle ownership, daily activity patterns and joint tours read this count.
+* **Fewer persons, because no household has more than 7 people.** The example has 330 households of 8 or 11 people, holding 3,297 persons. Without them the example would have 84,227 persons, slightly fewer than our 84,472. See [Known characteristics](../../README.md#known-characteristics).
+* **Workers per household as an input.** In the example, `hworkers` is 0 for 76% of non-group-quarters households, while its persons file has a full- or part-time worker in 74% of them. The converter counts persons with `pemploy` 1 or 2, so our input averages 0.98 workers per household against the example's 0.41. Vehicle ownership, daily activity patterns, joint tours, school escorting and several other steps read this count.
 * **More vehicles.** The model gives our households 1.11 vehicles on average, against 1.05; 19% of our non-group-quarters households have no vehicle, against 24%. Our population has more two-person households (37% against 32%), and the model gives one-person households more vehicles (0.81 against 0.73), in line with their higher worker count.
 * **More group-quarters residents.** 6,240 against 5,616.
+* **Group-quarters residents have no income.** The example's have incomes (median $2,261); ours have `hinc` 0 and `poverty` 0.
+* **Group-quarters residents are placed like households.** A facility's residents can land in any MGRA of its block group, including MGRAs with no group quarters.
 * **Income is the same.** The median non-group-quarters household earns $91,507 in 2022 dollars against the example's $91,545, and the share above $150,000 is 29.6% against 29.3%.
 
 What we did not test: the multiprocess settings, the full-region data, other seeds, and runs with sharrow turned on. The model also reads industry and occupation; we took them from PUMS records and compared their distributions with the example's, but not with an outside source.
