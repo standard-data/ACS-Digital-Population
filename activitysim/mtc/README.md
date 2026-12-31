@@ -7,7 +7,7 @@ The example is built on the Metropolitan Transportation Commission's (MTC) Trave
 | File | What it is |
 | :--- | :--- |
 | `to_mtc.py` | Converts the release's California files to the example's `households.csv` and `persons.csv`. |
-| `bg_taz1454.csv` | Share of each Bay Area block group's population in each MTC zone, built by [`../make_crosswalk.py`](../make_crosswalk.py) from 2020 Census blocks and [MTC's zone boundaries](https://services3.arcgis.com/i2dkYWmb4wHvYPda/ArcGIS/rest/services/transportation_analysis_zones_1454/FeatureServer/0). |
+| `bg_taz1454.csv` | Share of each Bay Area block group's 2020 population in each [MTC zone](https://services3.arcgis.com/i2dkYWmb4wHvYPda/ArcGIS/rest/services/transportation_analysis_zones_1454/FeatureServer/0). Each 2020 Census block goes to the zone that contains its internal point. |
 
 Tested with ActivitySim 1.6.0 and Python 3.11.
 
