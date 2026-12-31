@@ -105,7 +105,18 @@ The `pums_*` fields and `person_number` are copied unchanged from each person's 
 
 # Using it with ActivitySim
 
-**Worked example.** [`activitysim/mtc/`](activitysim/mtc/) runs ActivitySim's San Francisco example model on this data, start to finish: install, convert, run, and the results to expect.
+**Worked examples.** Each folder under [`activitysim/`](activitysim/) runs one ActivitySim example model on this data, start to finish: install, convert, run, and the results to expect next to the example's own population.
+
+| Folder | Region | Example run |
+| :--- | :--- | :--- |
+| [`mtc/`](activitysim/mtc/) | San Francisco Bay Area (MTC) | `prototype_mtc_sf`, San Francisco |
+| [`arc/`](activitysim/arc/) | Atlanta (ARC) | `prototype_arc_fulton`, Fulton County |
+| [`mwcog/`](activitysim/mwcog/) | Washington, DC (MWCOG) | `prototype_mwcog`, around the National Mall |
+| [`psrc/`](activitysim/psrc/) | Seattle (PSRC) | `placeholder_psrc`, Magnolia and Queen Anne |
+| [`sandag/`](activitysim/sandag/) | San Diego (SANDAG) | `sandag-abm3-example` test area |
+| [`semcog/`](activitysim/semcog/) | Southeast Michigan (SEMCOG) | `production_semcog`, Ann Arbor |
+
+Each converter also works for the larger examples of its region; the folder's README says which ones we ran.
 
 The general recipe:
 
