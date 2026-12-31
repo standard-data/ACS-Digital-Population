@@ -71,8 +71,8 @@ The validation reports for each release live in this repository, in the folder f
 | household_size | The number of people living in the household, 1 to 7 (see [Known characteristics](#known-characteristics)). | integer | 4 |
 | household_income | Total household income in the past 12 months, in dollars of the last year of the ACS release (2024 dollars in release `2024`). PUMS incomes are adjusted with the Census Bureau's `ADJINC` factor. Can be negative for households reporting a loss. `-99999` for group quarters. | integer | 61743 |
 | household_vehicles | Number of vehicles available to the household, as PUMS `VEH`: `0` through `5`, and `6` = 6 or more. `-999` for group quarters. | integer | 2 |
-| household_children | Presence of one or more people under 18 in the household. | boolean | true |
-| household_owner | True if the housing unit is owner occupied (vs. rented). | boolean | true |
+| household_children | Presence of one or more people under 18 in the household. False for group quarters. | boolean | true |
+| household_owner | True if the housing unit is owner occupied (vs. rented). False for group quarters. | boolean | true |
 | pums_hht | PUMS `HHT` household/family type. Empty for group quarters. | string | 1 |
 | pums_serialno | PUMS `SERIALNO` of the household record this household was drawn from. Joins to the PUMS release in `pums_vintage` for any PUMS household field not included here. | string | 2022HU0412345 |
 | pums_vintage | The PUMS release the household was drawn from. | string | 2024acs5 |
@@ -122,7 +122,8 @@ households = pd.concat(
     pd.read_csv(z.open(f"{c}_households.csv"), dtype={"bg_geoid": str}) for c in counties
 )
 persons = pd.concat(
-    pd.read_csv(z.open(f"{c}_persons.csv")) for c in counties
+    pd.read_csv(z.open(f"{c}_persons.csv"), dtype={"pums_schg": str, "pums_occp": str})
+    for c in counties
 )
 ```
 
@@ -135,11 +136,11 @@ Then, for your model:
 
 # Methodology
 
-A digital population, also called a "synthetic population", is a virtual representation of an actual population that can be used to analyze the behaviors of groups of people. It is simplified in the sense that it does not contain all possible population attributes, only those part of its design. It is microscopic, meaning that every person and household is represented individually. You will not find an exact virtual copy of yourself or anyone else within a digital population. Instead, it is statistically representative of you and everyone else in the real population.
+A digital population, also called a "synthetic population", is a virtual representation of an actual population that can be used to analyze the behaviors of groups of people. It is simplified in the sense that it does not contain all possible population attributes, only those that are part of its design. It is microscopic, meaning that every person and household is represented individually. You will not find an exact virtual copy of yourself or anyone else within a digital population. Instead, it is statistically representative of you and everyone else in the real population.
 
 To develop this digital population, Motionworks identifies the most important demographic variables on which to base it and how people in each of those demographics are distributed in each neighborhood (a Census block group). These demographics are called "controlled variables", and their block group totals are called "control totals". Here every control total comes from public Census Bureau tables.
 
-Motionworks then draws on anonymized household and person records from the Census Bureau's Public Use Microdata Sample. These records include both the controlled variables and many other demographic variables (uncontrolled variables), so they carry the real-world correlations between all of them. Using an entropy maximization algorithm, Motionworks selects and weights these records until each block group's digital households and persons match its control totals as closely as possible. Here is a primer on [informational entropy](https://marketing.mworks.com/media/motionworks_methods/methods-people/rel_static/entropy.pdf) for those that are curious and want to dig in deeper.
+Motionworks then draws on anonymized household and person records from the Census Bureau's Public Use Microdata Sample. These records include both the controlled variables and many other demographic variables (uncontrolled variables), so they carry the real-world correlations between all of them. Using an entropy maximization algorithm, Motionworks selects and weights these records until each block group's digital households and persons match its control totals as closely as possible. Here is a primer on [informational entropy](https://marketing.mworks.com/media/motionworks_methods/methods-people/rel_static/entropy.pdf) for those who are curious and want to dig in deeper.
 
 Motionworks describes these methods in full in [Population Intelligence](https://www.mworks.com/docs/motionworks-methods/methods-population-intelligence/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).
 
@@ -177,9 +178,9 @@ Each release is validated against its control totals. The reports are Markdown f
     06073_san_diego.md             county
 ```
 
-**National and state level.** Charts and tables compare total households, total population and the distribution of each controlled variable between the digital population and the ACS 5-year estimates.
+**National level.** Charts compare total households and total population, and the distributions of household income, household size, vehicles, age and sex, and race and Hispanic origin, between the digital population and the ACS 5-year estimates. For each controlled variable, a chart shows the share of block groups where the digital count matches the ACS exactly, is off by 1, by 2 to 5, by 6 to 10, or by more than 10.
 
-**Neighborhood level.** Each controlled variable is compared with its control total in every block group. Block groups are binned into groups of similar size, and for each group a boxplot shows the distribution of the difference between the digital total and the control total. One on this scale is a difference of one person (or household). For example, block group A has a control total of 100 people and the digital population has 99 people. The ends of the horizontal lines out from the box show the 5th and 95th percentiles.
+**State and county level.** For each controlled variable, a table gives the total over the state or county, the share of block groups within ±5 households or ±10 people of the control total, and the 5th to 95th percentile range of the block group differences. Each state page also has boxplots of those differences, digital minus control: the box covers the middle half of the block groups, the line inside it is the median, and the whiskers reach the 5th and 95th percentiles.
 
 Motionworks also publishes annual [validation reports for Popcast™ Digital Pop](https://www.mworks.com/docs/popcast/validation/?utm_source=github&utm_medium=referral&utm_campaign=acs-digital-population).
 

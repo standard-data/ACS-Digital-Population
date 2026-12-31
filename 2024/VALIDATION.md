@@ -8,7 +8,7 @@
   <img src="charts/at_a_glance.png" alt="ACS Digital Population 2024 at a glance" />
 </picture>
 
-The ACS Digital Population is a synthetic copy of the United States population, built one person and one household at a time to match the Census Bureau's 2020–2024 American Community Survey (ACS) 5-year estimates in every block group. No one in it is a real person.
+The ACS Digital Population is a synthetic version of the United States population, built one person and one household at a time to match the Census Bureau's 2020–2024 American Community Survey (ACS) 5-year estimates in every block group. No one in it is a real person.
 
 This page checks that it adds up, at two levels:
 
@@ -25,7 +25,7 @@ The charts in this section compare the digital population with the sum of the AC
 
 The digital population has **129,209,414 households**, **8,198,719 group-quarters residents** and **332,774,614 people**.
 
-- Households are within 78 of the ACS total of 129,209,336.
+- Households are 78 above the ACS total of 129,209,336.
 - Households and group-quarters residents together match the ACS exactly, in every block group. The digital population therefore has 78 fewer group-quarters residents than the ACS total of 8,198,797.
 - People are 2,072,516 (0.62%) below the ACS total of 334,847,130. The digital population draws households of 1 to 7 people, so it cannot reach the ACS population in block groups where the ACS implies larger households; see [Known characteristics](../README.md#known-characteristics).
 
@@ -73,7 +73,7 @@ The Census Bureau treats race and Hispanic origin as separate questions. A perso
 
 # Validation at Neighborhood Level
 
-Every block group is checked against its own ACS counts. A count is within tolerance when the digital population is within 5 households or 10 people of the ACS. Across all 19,726,776 block-group counts, 91.7% are within tolerance.
+Every block group is checked against its own ACS counts, one for each category of each controlled variable. A count is within tolerance when the digital population is within 5 of the ACS for a household count, or within 10 for a person count. Across all 19,726,776 block-group counts, 91.7% are within tolerance.
 
 - 99.92% of block groups match their household count exactly, and 100.00% are within 5.
 - 72.4% of block groups are within 10 people of their ACS population.
